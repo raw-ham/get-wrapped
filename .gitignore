@@ -1,0 +1,7 @@
+node_modules/
+public/
+server/ai-cache.json
+.env
+.vercel
+.DS_Store
+*.log

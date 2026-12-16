@@ -1,0 +1,1258 @@
+/* ==========================================================================
+   ChatGPT Wrapped — one uniform theme.
+   Everything follows the landing-page scheme:
+     · light canvas   #efecef  + violet grid "stripes"
+     · deep-purple ink, violet #4a2bd0, lavender, pink #ff7fd0, yellow #ffd60a
+     · round violet "dots" as the shared marker motif
+   Layout is centred and deliberately small / concise.
+   ========================================================================== */
+:root {
+  --bg: #efecef;
+  --card: #faf7fb;
+  --ink: #2b1470;
+  --muted: #6b5c92;
+  --violet: #4a2bd0;
+  --violet-deep: #38209e;
+  --lav: #cbb6f2;
+  --pink: #ff7fd0;
+  --amber: #ffd60a;
+  --line: rgba(74, 43, 208, 0.16);
+  --panel: rgba(74, 43, 208, 0.05);
+  --panel-strong: rgba(74, 43, 208, 0.08);
+  --grid: rgba(74, 43, 208, 0.05);
+  --radius: 20px;
+  --font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-display: 'Archivo Black', 'Arial Black', system-ui, sans-serif;
+
+  /* aliases referenced across components */
+  --text: #2b1470;
+  --indigo: #6b3ff0;
+  --cyan: #ff7fd0;
+  --rose: #ff7fd0;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body, #root { height: 100%; }
+
+body {
+  font-family: var(--font);
+  color: var(--ink);
+  overflow-x: hidden;
+  background:
+    linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 100% 44px,
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0 / 44px 100%,
+    var(--bg);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* the shared "stripe" canvas — used by every full page */
+.striped {
+  background:
+    linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 100% 44px,
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0 / 44px 100%,
+    var(--bg);
+}
+
+button { font-family: inherit; cursor: pointer; }
+a { color: inherit; }
+code { font-family: 'SFMono-Regular', ui-monospace, Menlo, monospace; font-size: 0.9em; background: var(--panel-strong); color: var(--violet); padding: 1px 6px; border-radius: 6px; }
+
+.screen {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 26px 24px 40px;
+  animation: fade 0.5s ease both;
+}
+@keyframes fade { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+/* ---------- header ---------- */
+.landing-head { display: flex; align-items: center; justify-content: flex-start; gap: 16px; }
+.ghost-link { color: var(--muted); text-decoration: none; font-size: 13.5px; background: none; border: none; }
+.ghost-link:hover { color: var(--violet); }
+
+/* ---------- guide ---------- */
+.guide-main { padding: 40px 0; max-width: 640px; margin: 0 auto; text-align: center; }
+.eyebrow { display: inline-flex; align-items: center; gap: 8px; color: var(--violet); font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; font-size: 11.5px; margin-bottom: 12px; }
+.eyebrow::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--pink); }
+.guide-title { font-family: var(--font-display); font-size: clamp(28px, 4vw, 40px); letter-spacing: -0.01em; margin-top: 4px; }
+.guide-sub { color: var(--muted); font-size: 15px; line-height: 1.6; margin: 14px auto 0; max-width: 52ch; }
+.guide-steps { list-style: none; counter-reset: gs; display: flex; flex-direction: column; gap: 12px; margin-top: 28px; text-align: left; }
+.guide-step { display: flex; gap: 14px; padding: 16px 18px; background: var(--card); border: 2px solid var(--line); border-radius: 18px; }
+.guide-num { flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 14px; color: #fff; background: var(--violet); }
+.guide-step-body b { font-size: 15px; }
+.guide-step-body p { color: var(--muted); font-size: 13.5px; line-height: 1.55; margin-top: 5px; }
+.guide-tips { margin-top: 22px; background: var(--card); border: 2px solid var(--line); border-radius: 18px; padding: 20px 22px; text-align: left; }
+.guide-tips .sub-head { margin-top: 0; }
+.guide-tips ul { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+.guide-tips li { position: relative; padding-left: 22px; color: var(--muted); font-size: 13.5px; line-height: 1.5; }
+.guide-tips li::before { content: ''; position: absolute; left: 4px; top: 8px; width: 7px; height: 7px; border-radius: 50%; background: var(--lav); }
+.guide-privacy { margin-top: 14px; font-size: 12.5px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 12px; }
+.guide-main .cta { max-width: 320px; margin: 26px auto 0; }
+
+/* ---------- guide (same violet + grid scheme as the upload page) ---------- */
+.guide {
+  max-width: none;
+  min-height: 100dvh;
+  color: #fff;
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px) 0 0 / 100% 44px,
+    linear-gradient(90deg, rgba(255, 255, 255, 0.1) 1px, transparent 1px) 0 0 / 44px 100%,
+    linear-gradient(155deg, #6a49ef 0%, #4a2bd0 46%, #2c1677 100%);
+}
+.guide .ghost-link { color: rgba(255, 255, 255, 0.82); }
+.guide .ghost-link:hover { color: #fff; }
+.guide .eyebrow { color: var(--amber); }
+.guide-title { color: #fff; }
+.guide-sub { color: rgba(255, 255, 255, 0.78); }
+.guide-step { background: rgba(255, 255, 255, 0.07); border-color: rgba(255, 255, 255, 0.16); }
+.guide-num { background: var(--amber); color: #1a0f33; }
+.guide-step-body b { color: #fff; }
+.guide-step-body p { color: rgba(255, 255, 255, 0.72); }
+.guide-tips { background: rgba(255, 255, 255, 0.07); border-color: var(--amber); border-style: dashed; }
+.guide-tips .sub-head { color: rgba(255, 255, 255, 0.82); }
+.guide-tips li { color: rgba(255, 255, 255, 0.72); }
+.guide-tips li::before { background: var(--amber); }
+.guide-tips code { background: rgba(255, 255, 255, 0.14); color: #fff; }
+.guide-privacy { color: rgba(255, 255, 255, 0.66); border-top-color: rgba(255, 255, 255, 0.16); }
+.guide .cta { background: #0e0a1c; box-shadow: 0 18px 34px -22px rgba(0, 0, 0, 0.8); }
+.guide .cta:hover:not(:disabled) { background: #000; }
+
+/* ---------- shared CTA ---------- */
+.cta {
+  width: 100%;
+  margin-top: 16px;
+  border: none;
+  border-radius: 999px;
+  padding: 15px 20px;
+  font-family: var(--font-display);
+  font-size: 15px;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: #fff;
+  background: var(--violet);
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  transition: transform 0.15s, opacity 0.2s, background 0.2s;
+  box-shadow: 0 16px 34px -20px rgba(74, 43, 208, 0.9);
+}
+.cta:hover:not(:disabled) { transform: translateY(-2px); background: var(--violet-deep); }
+.cta:disabled { opacity: 0.45; cursor: not-allowed; box-shadow: none; }
+.cta.small { padding: 13px 18px; font-size: 14px; }
+.cta-arrow { font-size: 17px; }
+.fineprint { color: var(--muted); font-size: 12.5px; margin-top: 12px; text-align: center; }
+.fineprint.error { color: #c0295a; }
+
+/* ---------- landing (poster) ---------- */
+.lp {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  overflow: hidden;
+  font-family: var(--font);
+  color: var(--ink);
+  /* a violet field, overlaid with the same white grid the rest of the app uses,
+     and a soft light halo behind the year so the pink digits and the amber
+     button read against the ribbons that frame them */
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px) 0 0 / 100% 44px,
+    linear-gradient(90deg, rgba(255, 255, 255, 0.1) 1px, transparent 1px) 0 0 / 44px 100%,
+    radial-gradient(62% 56% at 50% 45%, rgba(244, 241, 250, 0.95) 0%, rgba(238, 232, 250, 0.7) 30%, rgba(150, 120, 245, 0.14) 56%, rgba(74, 43, 208, 0) 74%),
+    linear-gradient(155deg, #6a49ef 0%, #4a2bd0 46%, #2c1677 100%);
+}
+
+/* the four ribbons that frame the year — two horizontal, two vertical */
+.lp-frame { position: absolute; inset: 0; z-index: 2; pointer-events: none; animation: lpFade 1s ease both; }
+.lp-strip { position: absolute; inset: 0; }
+.lp-wave { position: absolute; inset: 0; width: 100%; height: 100%; filter: drop-shadow(0 16px 26px rgba(16, 6, 44, 0.5)); animation: lpFade 1s ease both; }
+
+/* the year, centred and overlapping the ribbons */
+.lp-year {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: clamp(140px, 50vw, 540px);
+  line-height: 0.8;
+  letter-spacing: -0.05em;
+  color: var(--pink);
+  transform: scaleY(1.12);
+  filter: drop-shadow(0 12px 30px rgba(16, 6, 44, 0.45)) drop-shadow(0 0 36px rgba(255, 127, 208, 0.5));
+  user-select: none;
+  pointer-events: none;
+  animation: lpFade 1s 0.12s ease both;
+}
+/* the two digits of the year share a baseline but are nudged off it — the "2"
+   dips a little, the "6" lifts a little */
+.lp-digit { display: block; }
+.lp-two { transform: translateY(0.06em); }
+.lp-six { transform: translateY(-0.06em); }
+
+/* two spinning flowers */
+.lp-flower { position: absolute; z-index: 4; display: block; line-height: 0; filter: drop-shadow(0 12px 20px rgba(16, 6, 44, 0.35)); }
+.lp-flower-a { right: 19%; top: 39%; }
+.lp-flower-b { left: 21%; top: 67%; }
+.lp-flower-spin { display: block; animation: dv-spin 26s linear infinite; }
+.lp-flower-spin-r { display: block; animation: dv-spin 32s linear infinite reverse; }
+
+/* the one call to action, centred across the digits. Centring is done with
+   flex (not a CSS translate) so framer-motion is free to own `transform`. */
+.lp-center {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-top: 8vh;
+  pointer-events: none;
+}
+.lp-get {
+  pointer-events: auto;
+  font-family: var(--font-display);
+  font-size: clamp(20px, 2.1vw, 30px);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--violet-deep);
+  background: var(--amber);
+  border: none;
+  border-radius: 3px;
+  padding: 13px 42px;
+  box-shadow: 0 14px 30px -10px rgba(16, 6, 44, 0.55);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.lp-get:hover { transform: translateY(-2px); box-shadow: 0 20px 36px -12px rgba(16, 6, 44, 0.6); }
+.lp-get:active { transform: translateY(0); }
+.lp-chev { font-size: 21px; line-height: 0.8; }
+
+/* byline pinned to the bottom of the landing poster, in the amber accent */
+.lp-made {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 22px;
+  z-index: 6;
+  text-align: center;
+  font-size: clamp(12px, 1.5vw, 15px);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--amber);
+  text-shadow: 0 2px 12px rgba(16, 6, 44, 0.5);
+  animation: lpFade 1s 0.7s ease both;
+}
+.lp-made-name { font-weight: 800; }
+
+@keyframes lpFade { from { opacity: 0; } to { opacity: 1; } }
+
+.lp-dropveil {
+  position: fixed;
+  inset: 0;
+  z-index: 15;
+  display: grid;
+  place-items: center;
+  background: rgba(74, 43, 208, 0.92);
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: clamp(22px, 4vw, 42px);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.lp-link { color: #fff; text-decoration: underline; cursor: pointer; background: none; border: none; padding: 0; font: inherit; }
+.lp-err { margin-top: 13px; color: #ffd0e4; font-size: 13px; text-align: center; }
+
+/* ---------- upload page (full screen, follows the landing scheme) ---------- */
+.up {
+  position: relative;
+  min-height: 100dvh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  padding: 96px 20px 56px;
+  color: #fff;
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px) 0 0 / 100% 44px,
+    linear-gradient(90deg, rgba(255, 255, 255, 0.1) 1px, transparent 1px) 0 0 / 44px 100%,
+    linear-gradient(155deg, #6a49ef 0%, #4a2bd0 46%, #2c1677 100%);
+  animation: fade 0.4s ease both;
+}
+.up-head {
+  position: absolute;
+  top: 22px;
+  left: 24px;
+  right: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.up-head .ghost-link { color: rgba(255, 255, 255, 0.82); }
+.up-head .ghost-link:hover { color: #fff; }
+.up-brand { font-family: var(--font-display); letter-spacing: 0.18em; font-size: 13px; color: rgba(255, 255, 255, 0.9); }
+.up-card {
+  position: relative;
+  width: min(520px, 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+/* "how to generate export" — a small white link above the drop box */
+.up-toplink {
+  margin-bottom: 26px;
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  transition: color 0.2s;
+}
+.up-toplink:hover { color: #fff; }
+
+/* the dashed amber drop box — the poster's one big target */
+.up-drop {
+  width: min(360px, 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 34px 24px;
+  border: 2px dashed var(--amber);
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--ink);
+  text-align: center;
+  transition: background 0.2s, border-color 0.2s;
+}
+.up-drop:hover { background: rgba(255, 255, 255, 0.12); }
+.up-drop-big {
+  font-family: var(--font-display);
+  font-size: 22px;
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+  color: #14082e;
+  word-break: break-word;
+}
+.up-drop-sub { font-size: 12.5px; font-weight: 600; color: rgba(20, 8, 46, 0.7); }
+.up-browse { margin-top: 12px; font-size: 12.5px; color: rgba(255, 255, 255, 0.72); }
+
+/* the two black pills — AI-insight toggle + the generate CTA */
+.up-pill {
+  width: min(340px, 100%);
+  margin-top: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: none;
+  border-radius: 999px;
+  padding: 16px 24px;
+  background: #0e0a1c;
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: 14px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transition: transform 0.15s, background 0.2s, opacity 0.2s;
+}
+.up-pill:hover:not(:disabled) { transform: translateY(-2px); }
+.up-pill:disabled { opacity: 0.45; cursor: not-allowed; }
+.up-ai:not(.on) { background: rgba(14, 10, 28, 0.55); }
+.up-spark { color: var(--amber); font-size: 15px; }
+.up-ai-note { margin-top: 10px; max-width: 42ch; font-size: 12px; color: rgba(255, 255, 255, 0.66); }
+
+@media (max-width: 640px) {
+  /* Give each horizontal ribbon a shallow band pinned to its edge. On a tall
+     phone the wave would otherwise drift ~13% in from the top/bottom, so
+     clipping the SVG to an edge band keeps it hugging the border — it always
+     reads as a frame, whatever the screen height. The side ribbons are re-placed
+     in JS (`sideStripOverrides`) so they sit on the left / right edges of the
+     portrait slice. */
+  .lp-strip.top { inset: 0 0 auto 0; height: 34vh; }
+  .lp-strip.bottom { inset: auto 0 0 0; height: 34vh; }
+  /* The digits drive the composition and are now as large as the frame allows.
+     The CTA is sized from its own base (`--lp-cta`) rather than the digit size,
+     so the year can grow without inflating the button the user already signed
+     off on. The flowers are inline-sized SVGs (176px / 150px) whose size is
+     overridden just below. */
+  .lp {
+    --lp-year: min(58vw, 50vh);
+    --lp-cta: min(44vw, 46vh);
+    /* the violet field + white grid (inherited in spirit from the base rule) */
+    background:
+      linear-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px) 0 0 / 100% 44px,
+      linear-gradient(90deg, rgba(255, 255, 255, 0.1) 1px, transparent 1px) 0 0 / 44px 100%,
+      radial-gradient(62% 56% at 50% 45%, rgba(244, 241, 250, 0.95) 0%, rgba(238, 232, 250, 0.7) 30%, rgba(150, 120, 245, 0.14) 56%, rgba(74, 43, 208, 0) 74%),
+      linear-gradient(155deg, #6a49ef 0%, #4a2bd0 46%, #2c1677 100%);
+  }
+  .lp-year { font-size: var(--lp-year); }
+  .lp-center { padding-top: 6vh; }
+  .lp-get {
+    font-size: max(12px, calc(var(--lp-cta) * 0.085));
+    padding: max(9px, calc(var(--lp-cta) * 0.045)) max(18px, calc(var(--lp-cta) * 0.18));
+  }
+  .lp-flower-a { right: 6%; top: 16%; }
+  .lp-flower-b { left: 6%; top: auto; bottom: 16%; }
+  .lp-flower-a svg { width: min(26vw, 30vh); height: auto; }
+  .lp-flower-b svg { width: min(22vw, 26vh); height: auto; }
+}
+
+/* short / landscape phones: the year's 140px floor is taller than a ~400px
+   viewport, so drive it from the height too (catches landscape, where the
+   width query above no longer applies) */
+@media (max-height: 560px) {
+  /* on a short screen the width drives the slice, so the edge bands would crop
+     the wave away — let the ribbon fill the height again, where it already
+     lands near the border */
+  .lp-strip.top, .lp-strip.bottom { inset: 0; height: auto; }
+  .lp { --lp-year: min(46vw, 56vh); --lp-cta: min(40vw, 52vh); }
+  .lp-year { font-size: var(--lp-year); }
+  .lp-center { padding-top: 0; }
+  .lp-get {
+    font-size: max(12px, calc(var(--lp-cta) * 0.085));
+    padding: max(9px, calc(var(--lp-cta) * 0.045)) max(18px, calc(var(--lp-cta) * 0.18));
+  }
+  .lp-flower-a { right: 5%; top: 12%; }
+  .lp-flower-b { left: 5%; top: auto; bottom: 12%; }
+  .lp-flower-a svg { width: min(22vw, 30vh); height: auto; }
+  .lp-flower-b svg { width: min(19vw, 26vh); height: auto; }
+  .lp-made { bottom: 10px; }
+}
+
+
+/* ---------- processing (loading / wait page) ---------- */
+.processing {
+  position: relative;
+  min-height: 100dvh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  padding: 96px 20px 56px;
+  color: #fff;
+  text-align: center;
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px) 0 0 / 100% 44px,
+    linear-gradient(90deg, rgba(255, 255, 255, 0.1) 1px, transparent 1px) 0 0 / 44px 100%,
+    linear-gradient(155deg, #6a49ef 0%, #4a2bd0 46%, #2c1677 100%);
+  animation: fade 0.4s ease both;
+}
+.processing-brand { position: absolute; top: 26px; left: 28px; font-family: var(--font-display); letter-spacing: 0.18em; font-size: 13px; color: rgba(255, 255, 255, 0.9); }
+.processing-inner { display: flex; flex-direction: column; align-items: center; max-width: 460px; }
+.processing-flower { display: block; line-height: 0; margin-bottom: 26px; filter: drop-shadow(0 10px 24px rgba(16, 6, 44, 0.4)); }
+.processing-spin { display: block; animation: dv-spin 9s linear infinite; }
+.processing-title { font-family: var(--font-display); font-size: clamp(22px, 3vw, 30px); letter-spacing: -0.01em; line-height: 1.15; color: var(--pink); }
+.processing-log { margin-top: 12px; color: rgba(255, 255, 255, 0.86); font-size: 14px; font-weight: 600; }
+.processing-box { margin-top: 26px; width: min(380px, 100%); background: #0e0a1c; border-radius: 22px; padding: 18px 22px; text-align: left; }
+.processing-box-label { display: block; font-family: var(--font-display); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #fff; }
+.processing-box p { margin-top: 8px; font-size: 12.5px; line-height: 1.5; color: rgba(255, 255, 255, 0.7); }
+
+/* ---------- deck shell ---------- */
+.deck { position: relative; }
+.deck-body { flex: 1; display: flex; align-items: flex-start; justify-content: center; padding: 18px 0; }
+/* Overlapping crossfade stage: the entering and exiting panes stack in the
+   same grid cell, so pages dissolve into each other without a hard cut. */
+.pane-stage { display: grid; width: 100%; }
+.pane-stage > .pane { grid-area: 1 / 1; }
+.pane { width: 100%; }
+/* Full-bleed posters (master card, first prompt) fill the viewport and drop
+   the deck chrome; the header/footer fade out and leave the flow. */
+.deck-full { max-width: none; margin: 0; padding: 0; }
+.deck-full .deck-body { padding: 0; }
+.deck-foot { transition: opacity 0.35s ease; }
+.deck-full .deck-foot { position: absolute; opacity: 0; visibility: hidden; pointer-events: none; }
+
+/* ---------- pane (centred light card) ---------- */
+.pane-inner {
+  width: min(680px, 100%);
+  margin: 0 auto;
+  text-align: center;
+  background: var(--card);
+  border: 2px solid var(--line);
+  border-radius: 26px;
+  padding: 32px 36px 36px;
+  box-shadow: 0 34px 74px -48px rgba(30, 10, 70, 0.5);
+}
+.pane-eyebrow { display: inline-flex; align-items: center; gap: 8px; color: var(--violet); font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; font-size: 11.5px; }
+.pane-eyebrow::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--pink); }
+.pane-title { font-family: var(--font-display); font-size: clamp(22px, 3.4vw, 30px); letter-spacing: -0.01em; margin-top: 10px; color: var(--ink); }
+.pane-note { color: var(--muted); margin: 14px auto 0; font-size: 14px; line-height: 1.6; max-width: 52ch; }
+.sub-head { display: inline-flex; align-items: center; gap: 8px; font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.14em; color: var(--muted); margin: 24px 0 12px; }
+.sub-head::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--lav); }
+
+/* ---------- master card poster (full page) ---------- */
+.mc-poster {
+  position: relative;
+  min-height: 100dvh;
+  width: 100%;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  padding: 40px 24px 100px;
+  color: var(--ink);
+  background:
+    linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 100% 44px,
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0 / 44px 100%,
+    var(--bg);
+}
+/* stacked waves — three shades per band, drifting along the diagonal */
+.mc-bands { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.mc-band { position: absolute; inset: 0; }
+.mc-band-line { position: absolute; inset: 0; width: 100%; height: 100%; filter: drop-shadow(0 16px 24px rgba(30, 10, 70, 0.4)); }
+
+/* spikes — lavender top-right, pink bottom-left */
+.mc-spike { position: absolute; z-index: 2; pointer-events: none; }
+.mc-spike-tr { top: -7%; right: -6%; }
+.mc-spike-bl { bottom: -7%; left: -6%; }
+
+/* just the two figures, sitting directly on the grid */
+.mc-card { position: relative; z-index: 4; display: flex; flex-direction: column; align-items: center; text-align: center; }
+
+/* flowers anchor the bottom-left corner of the text frame, behind the text */
+.mc-flower { position: absolute; z-index: 0; pointer-events: none; }
+.mc-flower-bl { left: 0; bottom: 0; transform: translate(-36%, 40%); }
+.mc-flower-spin { display: block; animation: dv-spin 20s linear infinite; }
+
+.mc-tick { position: absolute; z-index: 1; left: 3%; top: -26px; width: 20px; height: 20px; border: 2px solid rgba(43, 20, 112, 0.5); border-radius: 3px; }
+.mc-tick::after { content: ''; position: absolute; inset: 0; margin: auto; width: 5px; height: 5px; border-radius: 50%; background: rgba(43, 20, 112, 0.5); }
+.mc-k { position: relative; z-index: 1; font-size: clamp(12px, 1.5vw, 15px); font-weight: 800; letter-spacing: 0.28em; text-transform: uppercase; color: rgba(43, 20, 112, 0.7); padding-left: 0.28em; }
+.mc-num { position: relative; z-index: 1; font-family: var(--font-display); font-size: clamp(42px, 7.8vw, 98px); line-height: 0.94; letter-spacing: -0.03em; }
+.mc-badge {
+  position: relative;
+  z-index: 1;
+  margin-top: -2px;
+  transform: translateX(24%);
+  background: var(--amber);
+  color: #1a0f33;
+  font-family: var(--font-display);
+  font-size: clamp(12px, 1.5vw, 17px);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  padding: 14px 30px;
+  border-radius: 5px;
+  box-shadow: 0 14px 28px -16px rgba(30, 10, 70, 0.55);
+}
+.mc-badge b { font-weight: 800; }
+
+@media (prefers-reduced-motion: reduce) { .mc-flower-spin { animation: none; } }
+
+/* ---------- trio report poster (full page) ---------- */
+.tr-poster {
+  position: relative;
+  min-height: 100dvh;
+  width: 100%;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  padding: 40px 24px 100px;
+  color: #1a0f33;
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px) 0 0 / 100% 44px,
+    linear-gradient(90deg, rgba(255, 255, 255, 0.07) 1px, transparent 1px) 0 0 / 44px 100%,
+    var(--violet);
+}
+.tr-bands { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.tr-band { position: absolute; inset: 0; }
+.tr-band-line { position: absolute; inset: 0; width: 100%; height: 100%; filter: drop-shadow(0 16px 24px rgba(20, 8, 60, 0.4)); }
+
+.tr-spike { position: absolute; z-index: 2; left: -5%; bottom: -9%; pointer-events: none; }
+
+/* flowers tucked into the frame's corners — top-right sits in the least Z,
+   behind the whole deck; bottom-left overlaps the deck in its corner */
+.tr-flower { position: absolute; pointer-events: none; }
+.tr-flower-tr { top: -62px; right: -56px; z-index: 0; }
+.tr-flower-bl { bottom: -54px; left: -46px; z-index: 2; filter: drop-shadow(0 16px 22px rgba(20, 8, 60, 0.55)); }
+.tr-flower-spin { display: block; animation: dv-spin 20s linear infinite; }
+
+/* the stage wraps the deck tightly so the flowers can hang off its corners */
+.tr-stage { position: relative; z-index: 3; display: block; }
+
+/* the deck: three full cards, the front one dealt to the back on user action */
+.tr-deck { position: relative; z-index: 1; width: min(700px, 90vw); height: clamp(148px, 19vw, 212px); cursor: pointer; outline: none; }
+.tr-deck:focus-visible { outline: 2px solid var(--pink); outline-offset: 8px; border-radius: clamp(30px, 3.6vw, 54px); }
+
+.tr-card {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(14px, 1.8vw, 26px);
+  padding: clamp(18px, 2.2vw, 30px) clamp(26px, 3vw, 42px);
+  border-radius: clamp(28px, 3.4vw, 50px);
+  color: #1a0f33;
+  box-shadow: 0 28px 54px -26px rgba(20, 8, 60, 0.65);
+  will-change: transform;
+}
+
+.tr-icon {
+  position: relative;
+  flex: none;
+  width: clamp(84px, 11vw, 148px);
+  height: clamp(84px, 11vw, 148px);
+  display: grid;
+  place-items: center;
+}
+
+.tr-tag { position: relative; width: clamp(258px, 36vw, 440px); }
+.tr-value { display: block; font-family: var(--font-display); font-size: clamp(24px, 3.2vw, 42px); line-height: 1; letter-spacing: -0.02em; }
+.tr-desc { margin-top: 8px; font-size: clamp(11px, 1.1vw, 13.5px); font-weight: 700; line-height: 1.4; }
+.tr-rule { display: block; margin-top: 12px; border-top: 2px dashed rgba(26, 15, 51, 0.35); }
+
+@media (prefers-reduced-motion: reduce) { .tr-flower-spin { animation: none; } }
+
+/* ---------- top interests poster (full page) ---------- */
+/* the trio deck again, but on a light white ground with blue corner waves and
+   a "TOP INTERESTS" headline; the deck holds one card per top topic */
+.ai-poster {
+  position: relative;
+  min-height: 100dvh;
+  width: 100%;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  padding: 40px 24px 100px;
+  color: var(--ink);
+  background:
+    linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 100% 44px,
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0 / 44px 100%,
+    #f6f7fd;
+}
+.ai-bands { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.ai-band { position: absolute; inset: 0; }
+.ai-band-line { position: absolute; inset: 0; width: 100%; height: 100%; filter: drop-shadow(0 16px 24px rgba(20, 8, 60, 0.3)); }
+
+.ai-spike { position: absolute; z-index: 2; pointer-events: none; }
+.ai-spike-tr { top: -9%; right: -8%; }
+
+/* the stage wraps the heading + deck tightly so the flower can hang off it */
+.ai-stage { position: relative; z-index: 3; display: flex; flex-direction: column; align-items: center; }
+
+.ai-head { text-align: center; margin-bottom: clamp(20px, 3.2vw, 44px); }
+.ai-eyebrow { display: inline-flex; align-items: center; gap: 8px; color: var(--violet); font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; font-size: 11px; }
+.ai-eyebrow::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--pink); }
+.ai-title { font-family: var(--font-display); font-size: clamp(30px, 6vw, 62px); line-height: 0.98; letter-spacing: -0.02em; text-transform: uppercase; color: var(--violet); margin-top: 8px; }
+.ai-sub { margin-top: 8px; color: var(--muted); font-size: clamp(12px, 1.4vw, 14px); font-weight: 600; }
+
+/* the deck: one card per topic, the front one dealt to the back on user action */
+.ai-deck { position: relative; z-index: 1; width: min(760px, 90vw); height: clamp(156px, 20vw, 224px); cursor: pointer; outline: none; }
+.ai-deck:focus-visible { outline: 2px solid var(--violet); outline-offset: 8px; border-radius: clamp(30px, 3.6vw, 54px); }
+
+.ai-card {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(16px, 2vw, 30px);
+  padding: clamp(18px, 2.2vw, 30px) clamp(26px, 3vw, 44px);
+  border-radius: clamp(28px, 3.4vw, 50px);
+  color: #1a0f33;
+  box-shadow: 0 28px 54px -26px rgba(20, 8, 60, 0.5);
+  will-change: transform, opacity;
+}
+
+/* the big rank figure on the left of each card */
+.ai-rank { flex: none; font-family: var(--font-display); font-size: clamp(40px, 6vw, 78px); line-height: 0.9; letter-spacing: -0.03em; color: rgba(26, 15, 51, 0.34); }
+.ai-tag { position: relative; width: clamp(300px, 52vw, 560px); }
+.ai-name { display: block; font-family: var(--font-display); font-size: clamp(20px, 2.8vw, 34px); line-height: 1.05; letter-spacing: -0.01em; text-transform: uppercase; }
+.ai-desc { margin-top: 8px; font-size: clamp(11px, 1.1vw, 13.5px); font-weight: 700; line-height: 1.4; min-height: 2.6em; }
+.ai-rule { display: block; margin-top: 10px; border-top: 2px dashed rgba(26, 15, 51, 0.3); }
+.ai-count { display: block; margin-top: 10px; font-size: clamp(10px, 1vw, 12px); font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(26, 15, 51, 0.6); }
+
+/* flower tucked into the deck's bottom-left corner, overlapping it */
+.ai-flower { position: absolute; pointer-events: none; }
+.ai-flower-bl { bottom: -54px; left: -46px; z-index: 2; filter: drop-shadow(0 16px 22px rgba(20, 8, 60, 0.5)); }
+.ai-flower-spin { display: block; animation: dv-spin 20s linear infinite; }
+
+@media (prefers-reduced-motion: reduce) { .ai-flower-spin { animation: none; } }
+
+/* a typewriter that keeps the height of its finished string: the full text is
+   painted invisibly underneath the typed copy, so a line arriving mid-type can
+   never nudge the block (or the card around it) as it grows */
+.tw-reserve { position: relative; display: block; }
+.tw-reserve .tw-ghost { visibility: hidden; }
+.tw-reserve .tw-live { position: absolute; inset: 0; }
+
+.dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; vertical-align: middle; }
+
+/* full-bleed poster dots (shown only while a full page is active) */
+.poster-dots { display: none; position: fixed; left: 50%; bottom: 26px; transform: translateX(-50%); gap: 12px; z-index: 6; }
+.deck-full .poster-dots { display: flex; }
+.poster-dot { width: 5px; height: 5px; padding: 0; border: none; border-radius: 50%; background: black; opacity: 0.28; transition: opacity 0.25s, transform 0.25s; }
+.poster-dot:hover { opacity: 0.65; }
+.poster-dot.on { opacity: 1; transform: scale(1.4); }
+
+/* ---------- first prompt poster (full page) ---------- */
+.fp-poster {
+  position: relative;
+  min-height: 100dvh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 64px 24px 110px;
+  text-align: center;
+  color: var(--ink);
+  background:
+    linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 100% 44px,
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0 / 44px 100%,
+    var(--bg);
+}
+.fp-stage { position: relative; z-index: 3; display: flex; flex-direction: column; align-items: center; gap: 48px; width: 100%; }
+
+/* animated 3-D ribbons — two bands, each drawn as three stacked shades */
+.fp-bands { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.fp-band { position: absolute; inset: 0; }
+.fp-band-line { position: absolute; inset: 0; width: 100%; height: 100%; filter: drop-shadow(0 14px 22px rgba(30, 10, 70, 0.42)); }
+
+/* the title block is exactly as wide as the yellow card, so the headline can
+   never spill past the box below it */
+.fp-center { position: relative; width: min(620px, 88vw); }
+.fp-big { font-family: var(--font-display); font-size: min(15.2vw, 106px); line-height: 0.84; font-weight: 900; letter-spacing: -0.02em; text-transform: uppercase; color: var(--violet); }
+.fp-chip { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); background: var(--amber); color: #1a0f33; font-weight: 800; font-size: clamp(10px, 1.3vw, 14px); letter-spacing: 0.14em; text-transform: uppercase; padding: 9px 24px; border-radius: 999px; white-space: nowrap; box-shadow: 0 5px 0 #c8a400; }
+
+.fp-deco { position: absolute; pointer-events: none; z-index: 2; }
+.fp-corner-tl { top: 0%; left: 0; transform:translate(-50%,-50%) ;}
+.fp-corner-tr { top: 0%; right: 0%; transform: translate(50%,-50%); }
+.fp-corner-bl { bottom: -10%; left: 0%; transform: translate(-50%,-50%); }
+.fp-corner-br { bottom: 0%; right: 2.5%; }
+
+/* flat yellow spikes sit just beside the title */
+.fp-flat { position: absolute; z-index: 2; }
+.fp-flat-left { left: -17%; top: 6%; }
+.fp-flat-right { right: -19%; bottom: 8%; }
+
+.fp-sparkle { position: absolute; z-index: 2; }
+.fp-sparkle-pink { right: 21%; bottom: 29%; }
+.fp-sparkle-lav { left: 16%; top: 41%; }
+
+/* prompt card + the stacked yellow panes behind it */
+.fp-card-wrap { position: relative; width: min(620px, 88vw); }
+.fp-stack { position: absolute; inset: 0; }
+.fp-pane { position: absolute; top: 0; left: 50%; height: 100%; border-radius: 26px; }
+.fp-card { position: relative; z-index: 5; width: 100%; text-align: left; background: var(--amber); color: #1a0f33; border-radius: 26px; padding: 34px 38px 50px; box-shadow: 0 46px 66px -34px rgba(30, 10, 70, 0.6); }
+.fp-card-date { display: block; font-size: 11.5px; font-weight: 800; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(26, 15, 51, 0.72); }
+.fp-card-head { margin-top: 10px; font-family: var(--font-display); font-size: clamp(20px, 3vw, 30px); font-weight: 900; line-height: 1.05; text-transform: uppercase; letter-spacing: -0.01em; }
+.fp-card-label { display: block; margin-top: 20px; font-size: 11.5px; font-weight: 800; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(26, 15, 51, 0.72); }
+.fp-card-text { margin-top: 9px; font-size: clamp(14px, 1.8vw, 17px); line-height: 1.5; font-weight: 600; white-space: pre-wrap; }
+.fp-mark { font-family: Georgia, 'Times New Roman', serif; color: rgba(26, 15, 51, 0.55); line-height: 0.6; }
+.fp-mark.open { font-size: 38px; margin-right: 2px; }
+.fp-mark.close { position: absolute; right: 32px; bottom: 18px; font-size: 56px; }
+
+/* ---------- usage deck poster (full page) ---------- */
+.ud-poster {
+  position: relative;
+  min-height: 100dvh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  overflow: hidden;
+  padding: 56px 24px 72px;
+  text-align: center;
+  color: var(--ink);
+  background:
+    linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 100% 44px,
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0 / 44px 100%,
+    var(--bg);
+}
+.ud-head { display: flex; flex-direction: column; align-items: center; gap: 5px; }
+.ud-eyebrow { display: inline-flex; align-items: center; gap: 8px; color: var(--violet); font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; font-size: 10.5px; }
+.ud-eyebrow::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--pink); }
+.ud-title { font-family: var(--font-display); font-size: clamp(28px, 6vw, 52px); letter-spacing: -0.01em; text-transform: uppercase; color: var(--ink); }
+.ud-sub { color: var(--muted); font-size: 12.5px; letter-spacing: 0.04em; }
+.ud-sub b { color: var(--violet); }
+.ud-empty { color: var(--muted); font-size: 14px; line-height: 1.6; max-width: 46ch; margin: 0 auto; }
+
+/* the three type-cards, stacked like a held deck */
+.ud-deck { position: relative; width: min(340px, 78vw); aspect-ratio: 0.72; cursor: pointer; outline: none; }
+.ud-deck:focus-visible { outline: 2px solid var(--violet); outline-offset: 6px; border-radius: 30px; }
+.ud-card {
+  position: absolute;
+  inset: 0;
+  border-radius: 24px;
+  padding: 24px 24px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  box-shadow: 0 30px 60px -26px rgba(30, 10, 70, 0.55);
+  will-change: transform;
+}
+.ud-burst-wrap { position: relative; width: 130px; height: 130px; margin-top: 2px; }
+.ud-burst { display: block; width: 100%; height: 100%; }
+.ud-spark { position: absolute; opacity: 0.92; }
+.ud-spark-1 { top: 2px; right: 6px; }
+.ud-spark-2 { left: 0; bottom: 26px; }
+.ud-spark-3 { right: 20px; bottom: 2px; }
+.ud-name { font-family: var(--font-display); font-size: clamp(20px, 3.4vw, 27px); letter-spacing: -0.01em; margin-top: 14px; }
+.ud-blurb { margin-top: 10px; font-size: 13px; line-height: 1.5; font-weight: 500; opacity: 0.86; }
+.ud-chip { margin-top: auto; padding: 7px 18px; border-radius: 999px; font-size: 11px; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; }
+.ud-traits { margin-top: 12px; font-size: 11px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; opacity: 0.72; }
+.ud-stat { margin-top: 6px; font-size: 10.5px; letter-spacing: 0.04em; opacity: 0.62; }
+
+.ud-foot { display: flex; align-items: center; justify-content: space-between; gap: 20px; width: min(340px, 78vw); border-top: 1px solid var(--line); padding-top: 10px; font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
+
+/* ---------- developer deck poster (full page) ---------- */
+.dv-poster {
+  position: relative;
+  min-height: 100dvh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 30px;
+  overflow: hidden;
+  padding: 56px 24px 72px;
+  text-align: center;
+  color: var(--ink);
+  background:
+    linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 100% 44px,
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0 / 44px 100%,
+    var(--bg);
+}
+.dv-head { display: flex; flex-direction: column; align-items: center; gap: 5px; }
+.dv-eyebrow { display: inline-flex; align-items: center; gap: 8px; color: var(--violet); font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; font-size: 10.5px; }
+.dv-eyebrow::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--pink); }
+.dv-title { font-family: var(--font-display); font-size: clamp(30px, 6.4vw, 56px); letter-spacing: -0.01em; text-transform: uppercase; color: var(--ink); }
+.dv-empty { color: var(--muted); font-size: 14px; line-height: 1.6; max-width: 46ch; margin: 0 auto; }
+
+/* the tilted pink pills, each revealed one by one; the whole list is capped so
+   the topics never take up more than 60% of the screen height */
+.dv-list { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; width: min(520px, 86vw); max-height: 60vh; }
+.dv-pill {
+  position: relative;
+  z-index: 2;
+  max-width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 15px 20px;
+  border-radius: 16px;
+  background: var(--pink);
+  color: #1a0f33;
+  box-shadow: 0 22px 42px -18px rgba(255, 127, 208, 0.95), 0 8px 18px -10px rgba(30, 10, 70, 0.4);
+}
+.dv-name { flex: 1; text-align: center; font-family: var(--font-display); font-size: clamp(15px, 2.4vw, 19px); letter-spacing: 0.02em; text-transform: uppercase; }
+.dv-count { flex: none; min-width: 64px; padding: 8px 14px; border-radius: 12px; background: rgba(255, 255, 255, 0.5); border: 2px solid rgba(255, 255, 255, 0.85); font-weight: 800; font-size: 15px; text-align: center; }
+
+/* spinning eight-petal flowers with a glow, laid over the pills.
+   The wrapper holds the position + fade; the inner svg spins on its own. */
+.dv-flower { position: absolute; z-index: 3; pointer-events: none; }
+.dv-flower-spin { display: block; animation: dv-spin 16s linear infinite; }
+.dv-flower-1 { left: -14px; top: 11%; }
+.dv-flower-2 { right: -18px; top: 64%; }
+.dv-flower-2 .dv-flower-spin { animation-duration: 22s; animation-direction: reverse; }
+@keyframes dv-spin { to { transform: rotate(360deg); } }
+
+.dv-foot { display: flex; align-items: center; justify-content: space-between; gap: 20px; width: min(520px, 86vw); border-top: 1px solid var(--line); padding-top: 10px; font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
+
+@media (prefers-reduced-motion: reduce) { .dv-flower-spin { animation: none; } }
+
+/* ---------- prompts pane ---------- */
+.prompt-block { margin-top: 22px; }
+.conv-list { list-style: none; display: flex; flex-direction: column; gap: 8px; width: min(480px, 100%); margin: 0 auto; }
+.conv-list li { display: flex; align-items: center; gap: 11px; padding: 11px 13px; background: var(--panel); border: 1px solid var(--line); border-radius: 13px; text-align: left; }
+.conv-rank { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: 11.5px; font-weight: 700; background: var(--panel-strong); color: var(--violet); flex: none; }
+.conv-title { flex: 1; font-size: 13.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.conv-count { color: var(--muted); font-size: 12px; flex: none; }
+
+/* ---------- ai insight pane ---------- */
+.seg { display: inline-flex; gap: 4px; padding: 4px; background: var(--panel-strong); border: 1px solid var(--line); border-radius: 12px; margin-top: 18px; }
+.seg button { border: none; background: transparent; color: var(--muted); font-size: 13px; font-weight: 600; padding: 7px 16px; border-radius: 9px; transition: all 0.2s; }
+.seg button.on { background: var(--violet); color: #fff; }
+
+.dominant-card { margin: 20px auto 0; width: min(420px, 100%); padding: 18px; border-radius: 16px; background: rgba(74, 43, 208, 0.08); border: 1px solid var(--line); }
+.dominant-k { display: block; color: var(--muted); font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.12em; }
+.dominant-v { display: block; font-family: var(--font-display); font-size: 28px; margin-top: 3px; color: var(--violet); }
+.usage-block { margin: 20px auto 0; width: min(460px, 100%); }
+.usage-bar { display: flex; height: 14px; border-radius: 999px; overflow: hidden; background: var(--panel-strong); }
+.usage-seg { height: 100%; }
+.u-builder { background: var(--violet); }
+.u-learner { background: var(--lav); }
+.u-strategist { background: var(--amber); }
+.usage-legend { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 11px; font-size: 12.5px; color: var(--muted); justify-content: center; }
+.usage-legend .dot.u-builder { background: var(--violet); }
+.usage-legend .dot.u-learner { background: var(--lav); }
+.usage-legend .dot.u-strategist { background: var(--amber); }
+.ai-note { margin: 18px auto 0; color: var(--muted); font-size: 13.5px; line-height: 1.6; max-width: 52ch; }
+
+.topic-list { list-style: none; display: flex; flex-direction: column; gap: 9px; width: min(520px, 100%); margin: 0 auto; }
+.topic-row { display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; background: var(--panel); border: 1px solid var(--line); border-radius: 13px; text-align: left; }
+.topic-rank { width: 24px; height: 24px; border-radius: 8px; display: grid; place-items: center; font-weight: 800; font-size: 12px; background: var(--panel-strong); color: var(--violet); flex: none; }
+.topic-body { flex: 1; }
+.topic-name { display: block; font-weight: 700; font-size: 14px; }
+.topic-desc { display: block; color: var(--muted); font-size: 12.5px; line-height: 1.5; margin-top: 3px; }
+.topic-count { color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; flex: none; }
+.tech-chips { list-style: none; display: flex; flex-wrap: wrap; gap: 9px; margin-top: 16px; justify-content: center; }
+.tech-chip { padding: 9px 13px; border-radius: 12px; background: var(--panel); border: 1px solid var(--line); text-align: left; }
+.tech-chip b { font-size: 13px; }
+.tech-chip small { display: block; color: var(--muted); font-size: 11px; margin-top: 2px; }
+
+/* ---------- models pane: one small centred frame, hugged to its content ---------- */
+.md-pane { width: 100%; display: flex; align-items: center; justify-content: center; min-height: calc(100vh - 150px); padding: 20px 0; cursor: pointer; }
+.md-stage { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+/* a single simple frame: it hugs its inner item (grid lets the beats overlap
+   while they crossfade), never grows past 15% of the screen, and stays centred
+   as its width changes */
+.md-frame {
+  position: relative;
+  margin: 0 auto;
+  max-width: 100%;
+  max-height: 15vh;
+  display: grid;
+  border-radius: 18px;
+  background: var(--card);
+  border: 2px solid rgba(43, 20, 112, 0.26);
+  box-shadow: 0 24px 56px -40px rgba(30, 10, 70, 0.5);
+  overflow: hidden;
+}
+.md-frame > * { grid-area: 1 / 1; }
+
+/* one uniform caption block for every beat, always the same height and place */
+.md-caption { position: relative; min-width: 240px; height: 34px; text-align: center; font-size: 12px; font-weight: 800; letter-spacing: 0.02em; color: var(--ink); }
+.md-caption > span { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; }
+.md-caption-sub { color: var(--violet); font-weight: 700; font-size: 11px; }
+
+/* beat 1 — flower + version badge */
+.md-hero { position: relative; min-height: 92px; }
+.md-strips { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; }
+.md-strips span { position: absolute; }
+.md-strips .s1 { left: -10%; top: -46%; width: 46%; height: 190%; background: #2f1a86; border-radius: 52% 48% 44% 56% / 55% 52% 48% 45%; transform: rotate(16deg); }
+.md-strips .s2 { left: 2%; top: -34%; width: 42%; height: 175%; background: var(--violet); border-radius: 55% 45% 52% 48% / 48% 55% 45% 52%; transform: rotate(22deg); }
+.md-strips .s3 { left: -16%; top: -18%; width: 44%; height: 150%; background: #6b3ff0; border-radius: 48% 52% 60% 40% / 58% 44% 56% 42%; transform: rotate(8deg); }
+.md-hero-flower { position: absolute; left: 30px; top: 50%; transform: translateY(-50%); }
+.md-flower-spin { display: block; animation: dv-spin 18s linear infinite; }
+.md-hero-ver { position: absolute; right: 30px; top: 50%; transform: translateY(-50%); display: flex; align-items: flex-start; gap: 2px; color: #141021; }
+.md-hero-num { font-family: var(--font-display); font-size: 46px; line-height: 1; letter-spacing: -0.02em; }
+.md-hero-gpt { font-family: var(--font-display); font-size: 12px; margin-top: 4px; }
+
+/* beat 2 — a small run of month columns, solid blue-purple, growing up */
+.md-plot { position: relative; padding: 12px 18px; }
+.md-bars { height: 60px; display: flex; align-items: flex-end; gap: 4px; }
+.md-bar-col { flex: 1; height: 100%; display: flex; align-items: flex-end; justify-content: center; }
+.md-bar { display: block; width: 100%; max-width: 12px; border-radius: 3px 3px 1px 1px; background: var(--violet); }
+
+/* beat 3 — replies by model, compact so it stays inside the 15vh frame */
+.md-list-wrap { position: relative; padding: 6px 18px; }
+.md-list-wrap .bar-list { width: 100%; gap: 2px; }
+.md-list-wrap .bar-row { font-size: 10px; line-height: 1.1; grid-template-columns: 62px 1fr 26px; gap: 6px; }
+.md-list-wrap .bar-track { height: 10px; }
+.md-list-wrap .bar-fill { transition: none; }
+
+@media (prefers-reduced-motion: reduce) { .md-flower-spin { animation: none; } }
+
+/* bars — small & centred */
+.bar-list { list-style: none; display: flex; flex-direction: column; gap: 9px; width: min(440px, 100%); margin: 0 auto; }
+.bar-row { display: grid; grid-template-columns: 104px 1fr 52px; gap: 12px; align-items: center; font-size: 13px; text-align: left; }
+.bar-label { color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bar-track { height: 10px; background: var(--panel-strong); border-radius: 999px; overflow: hidden; }
+.bar-fill { display: block; height: 100%; border-radius: 999px; transition: width 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
+.accent-violet { background: var(--violet); }
+.accent-cyan { background: var(--pink); }
+.bar-value { text-align: right; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+/* month chart — small & centred */
+.month-chart { width: min(440px, 100%); margin: 0 auto; text-align: left; }
+.month-svg { width: 100%; height: 92px; display: block; }
+.month-axis { position: relative; height: 16px; }
+.month-tick { position: absolute; transform: translateX(-50%); font-size: 10.5px; color: var(--muted); white-space: nowrap; }
+.month-peak { color: var(--muted); font-size: 12.5px; margin-top: 8px; text-align: center; }
+.month-peak b { color: var(--ink); }
+
+/* ---------- share pane: a full-screen violet view with a live, customisable card ---------- */
+.share-poster {
+  position: relative;
+  width: 100%;
+  min-height: 100dvh;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 2px minmax(0, 1fr);
+  align-items: center;
+  gap: 44px;
+  padding: 72px 7vw;
+  overflow: hidden;
+}
+.share-deco { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.share-flower { position: absolute; }
+.share-flower-1 { top: 40px; left: 40px; }
+.share-flower-2 { bottom: 44px; right: 56px; }
+
+.share-card-col { position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; }
+.share-card {
+  width: min(300px, 82%);
+  transform: rotate(6deg);
+  border-radius: 18px;
+  overflow: hidden;
+  line-height: 0;
+  background: #fff;
+  box-shadow: 0 34px 64px -24px rgba(0, 0, 0, 0.55);
+}
+.share-card canvas { width: 100%; height: auto; display: block; }
+
+.share-divider {
+  position: relative; z-index: 1;
+  width: 2px; height: 66%;
+  justify-self: center;
+  border-radius: 2px;
+  background: linear-gradient(180deg, transparent, #ff7fd0, transparent);
+}
+
+.share-controls { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 24px; color: #fff; width: 100%; }
+.share-scheme {
+  width: 100%;
+  display: flex; align-items: center; justify-content: space-between; gap: 22px;
+  padding: 16px 24px;
+  border: 2px dashed rgba(255, 255, 255, 0.55);
+  border-radius: 14px;
+}
+.share-scheme-label { font-family: var(--font-display); text-transform: uppercase; letter-spacing: 0.09em; font-size: 15px; color: #fff; }
+.share-colors { display: flex; align-items: center; gap: 22px; }
+.share-color { display: flex; flex-direction: column; align-items: center; gap: 6px; cursor: pointer; }
+.share-color input[type="color"] {
+  width: 34px; height: 34px; padding: 0; border: 2px solid rgba(255, 255, 255, 0.8);
+  border-radius: 50%; background: none; cursor: pointer; appearance: none; -webkit-appearance: none;
+}
+.share-color input[type="color"]::-webkit-color-swatch-wrapper { padding: 0; }
+.share-color input[type="color"]::-webkit-color-swatch { border: none; border-radius: 50%; }
+.share-color input[type="color"]::-moz-color-swatch { border: none; border-radius: 50%; }
+.share-color-cap { font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; color: rgba(255, 255, 255, 0.8); }
+
+.share-toggle {
+  position: relative;
+  border: none; background: none; padding: 2px 0;
+  color: #fff;
+  font-family: var(--font-display);
+  text-transform: uppercase; letter-spacing: 0.09em; font-size: 17px;
+}
+.share-toggle::after {
+  content: ''; position: absolute; left: 0; bottom: -3px; height: 3px; width: 0;
+  border-radius: 2px; background: var(--amber);
+  transition: width 0.25s ease;
+}
+.share-toggle.on::after { width: 100%; }
+.share-features { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 10px 18px; max-width: 620px; }
+
+.share-actions { display: flex; gap: 16px; width: 100%; margin-top: 14px; }
+.share-btn {
+  flex: 1;
+  border: 2px solid transparent; border-radius: 14px;
+  padding: 16px 18px;
+  font-family: var(--font-display);
+  text-transform: uppercase; letter-spacing: 0.06em; font-size: 15px;
+  transition: transform 0.15s ease, background 0.2s ease;
+}
+.share-btn.ghost { background: transparent; border-color: rgba(255, 255, 255, 0.8); color: #fff; }
+.share-btn.ghost:hover:not(:disabled) { background: rgba(255, 255, 255, 0.12); }
+.share-btn.solid { background: var(--amber); color: #2b1470; }
+.share-btn.solid:hover:not(:disabled) { transform: translateY(-2px); }
+.share-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+.share-note { color: rgba(255, 255, 255, 0.85); font-size: 12.5px; margin-top: 4px; }
+
+/* the deck dots sit on a violet screen here, so flip them light */
+.deck-share .poster-dot { background: #ffffff; opacity: 0.35; }
+.deck-share .poster-dot:hover { opacity: 0.7; }
+.deck-share .poster-dot.on { opacity: 1; }
+
+/* ---------- deck footer ---------- */
+.deck-foot { display: flex; align-items: center; justify-content: center; gap: 16px; border-top: 1px solid var(--line); padding-top: 16px; }
+.deck-dots { display: flex; align-items: center; gap: 10px; }
+.nav-btn { border: 1px solid var(--line); background: transparent; color: var(--ink); padding: 11px 18px; border-radius: 14px; font-size: 14px; font-weight: 600; transition: all 0.18s; }
+.nav-btn:hover:not(:disabled) { border-color: var(--violet); color: var(--violet); }
+.nav-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+.nav-btn.primary { background: var(--violet); color: #fff; border-color: transparent; box-shadow: 0 14px 34px -18px rgba(74, 43, 208, 0.9); }
+.nav-btn.primary:hover { transform: translateY(-1px); background: var(--violet-deep); color: #fff; }
+
+@media (max-width: 820px) {
+  .screen { padding: 20px 16px 32px; }
+  .bar-row { grid-template-columns: 84px 1fr 46px; }
+  .pane-inner { padding: 24px 20px 28px; }
+  .share-poster { grid-template-columns: 1fr; gap: 26px; padding: 36px 26px; min-height: 0; }
+  .share-divider { display: none; }
+  .share-card { width: min(260px, 70%); }
+  .share-actions { flex-direction: column; }
+  .guide-main { padding: 28px 0; }
+  .mc-badge { transform: translateX(12%); }
+}
+
+@media (max-width: 480px) {
+  .up { padding: 84px 14px 40px; }
+  .up-head { top: 16px; left: 16px; right: 16px; }
+  .lp-made { bottom: 16px; }
+  .lp-flower-a { right: 2%; }
+  .lp-flower-b { left: 3%; }
+  .poster-dots { bottom: 18px; gap: 9px; }
+  .share-scheme { flex-direction: column; align-items: flex-start; gap: 12px; padding: 14px 16px; }
+  .share-colors { gap: 16px; }
+}
+
+/* ==========================================================================
+   Phones — every page inside the deck is scaled to a narrow frame.
+   Nothing is allowed to grow wider than the screen: fixed icon / rank / text
+   columns collapse and the text column flexes instead, while the frames are
+   given more height so the extra wrapping has somewhere to go. Fonts, badge
+   sizes, decorative art and paddings all step down together.
+   ========================================================================== */
+@media (max-width: 640px) {
+  /* ---------- shared shell ---------- */
+  .screen { padding: 16px 14px 28px; }
+  .nav-btn { padding: 9px 14px; font-size: 13px; }
+  .deck-foot { gap: 12px; padding-top: 12px; }
+
+  /* ---------- the pale centred card (AI fallback / prompts) ---------- */
+  .pane-inner { padding: 20px 16px 24px; border-radius: 22px; }
+  .pane-title { font-size: 19px; }
+  .pane-note { font-size: 13px; margin-top: 10px; }
+
+  /* ---------- upload ---------- */
+  .up-drop { padding: 28px 18px; }
+  .up-drop-big { font-size: 19px; }
+  .up-pill { padding: 14px 20px; font-size: 13px; }
+  .up-ai-note { font-size: 11.5px; }
+  .cta { font-size: 14px; padding: 13px 18px; }
+  .guide-main { padding: 22px 0; }
+  .guide-title { font-size: 24px; }
+  .guide-sub { font-size: 13px; }
+  .guide-step { padding: 13px 14px; gap: 11px; }
+  .guide-num { width: 26px; height: 26px; font-size: 12.5px; }
+  .guide-step-body b { font-size: 14px; }
+  .guide-step-body p { font-size: 12.5px; }
+  .guide-tips { padding: 16px; }
+
+  /* ---------- processing ---------- */
+  .processing-title { font-size: 19px; }
+  .processing-log { font-size: 12.5px; }
+  .processing-flower svg { width: 92px; height: 92px; }
+  .processing-box { padding: 15px 18px; }
+
+  /* ---------- full-page posters: tighter frame ---------- */
+  .mc-poster, .tr-poster, .ai-poster, .ud-poster, .dv-poster { padding: 22px 14px 68px; }
+  .fp-poster { padding: 32px 14px 80px; }
+
+  /* ---------- master card ---------- */
+  .mc-num { font-size: clamp(34px, 10.5vw, 62px); }
+  .mc-k { font-size: 11px; letter-spacing: 0.22em; }
+  .mc-badge { font-size: 11.5px; padding: 10px 20px; transform: none; }
+  .mc-tick { width: 15px; height: 15px; top: -18px; }
+  .mc-spike-tr { width: 210px; height: 210px; }
+  .mc-spike-bl { width: 150px; height: 150px; }
+  .mc-flower-bl svg { width: 108px; height: auto; }
+
+  /* ---------- trio report: the text column flexes, the icon shrinks ---------- */
+  .tr-flower-tr { top: -40px; right: -34px; }
+  .tr-flower-bl { bottom: -34px; left: -28px; }
+  .tr-flower-tr svg { width: 96px; height: auto; }
+  .tr-flower-bl svg { width: 74px; height: auto; }
+  .tr-spike { width: 176px; height: 176px; }
+  .tr-deck { width: 92vw; height: 176px; }
+  .tr-card { gap: 12px; padding: 16px 18px; border-radius: 24px; }
+  .tr-icon { width: 54px; height: 54px; }
+  .tr-icon svg { width: 100%; height: 100%; }
+  .tr-tag { flex: 1; width: auto; min-width: 0; }
+  .tr-value { font-size: 25px; }
+  .tr-desc { font-size: 12px; margin-top: 6px; }
+  .tr-rule { margin-top: 8px; }
+
+  /* ---------- top interests: same medicine ---------- */
+  .ai-head { margin-bottom: 16px; }
+  .ai-title { font-size: clamp(26px, 8vw, 44px); }
+  .ai-sub { font-size: 12px; }
+  .ai-spike-tr { width: 200px; height: 200px; }
+  .ai-deck { width: 92vw; height: 232px; }
+  .ai-card { gap: 12px; padding: 16px 18px; border-radius: 24px; }
+  .ai-rank { font-size: 32px; }
+  .ai-tag { flex: 1; width: auto; min-width: 0; }
+  .ai-name { font-size: 17px; }
+  .ai-desc { font-size: 11.5px; margin-top: 6px; }
+  .ai-count { font-size: 9.5px; margin-top: 8px; }
+  .ai-flower-bl { bottom: -34px; left: -26px; }
+  .ai-flower-bl svg { width: 78px; height: auto; }
+
+  /* ---------- first prompt ---------- */
+  .fp-stage { gap: 26px; }
+  .fp-center, .fp-card-wrap { width: 92vw; }
+  .fp-big { font-size: min(13.5vw, 92px); }
+  .fp-chip { font-size: 10px; padding: 7px 16px; }
+  .fp-card { padding: 24px 20px 40px; border-radius: 20px; }
+  .fp-card-head { font-size: 19px; }
+  .fp-card-text { font-size: 13.5px; }
+  .fp-mark.open { font-size: 30px; }
+  .fp-mark.close { right: 16px; bottom: 12px; font-size: 40px; }
+  .fp-corner-tl { width: 130px; height: 130px; }
+  .fp-corner-tr { width: 220px; height: 220px; }
+  .fp-corner-bl { width: 74px; height: 74px; }
+  .fp-corner-br { width: 176px; height: 176px; }
+  .fp-flat-left, .fp-flat-right { width: 108px; height: 48px; }
+  .fp-sparkle-pink { width: 32px; height: 32px; }
+  .fp-sparkle-lav { width: 22px; height: 22px; }
+
+  /* ---------- usage deck ---------- */
+  .ud-title { font-size: clamp(24px, 7.5vw, 40px); }
+  .ud-deck { width: min(330px, 80vw); }
+  .ud-card { padding: 18px 16px 16px; border-radius: 20px; }
+  .ud-burst-wrap { width: 104px; height: 104px; }
+  .ud-name { font-size: 19px; margin-top: 10px; }
+  .ud-blurb { font-size: 12px; margin-top: 8px; }
+  .ud-chip { font-size: 10px; padding: 6px 14px; }
+  .ud-foot { font-size: 9px; }
+
+  /* ---------- developer deck ---------- */
+  .dv-title { font-size: clamp(24px, 7.5vw, 42px); }
+  .dv-list { width: 92vw; gap: 10px; max-height: 56vh; }
+  .dv-pill { gap: 10px; padding: 12px 14px; border-radius: 14px; }
+  .dv-name { font-size: 14px; }
+  .dv-count { min-width: 50px; padding: 6px 10px; font-size: 13px; border-radius: 9px; }
+  .dv-foot { font-size: 9px; }
+  .dv-flower-1 { left: -10px; }
+  .dv-flower-2 { right: -12px; }
+  .dv-flower-1 svg, .dv-flower-2 svg { width: 94px; height: auto; }
+
+  /* ---------- models: a shorter, wider-capped frame ---------- */
+  .md-pane { min-height: calc(100dvh - 120px); padding: 14px 0; }
+  /* the frame's width is animated inline (340/460/520px); max-width is what
+     actually caps it so the widest beat can't spill past the phone */
+  .md-frame { max-width: 92vw; max-height: 24vh; }
+  .md-hero { min-height: 76px; }
+  .md-hero-flower { left: 20px; }
+  .md-hero-flower svg { width: 48px; height: 48px; }
+  .md-hero-ver { right: 20px; }
+  .md-hero-num { font-size: 36px; }
+  .md-caption { min-width: 200px; font-size: 11px; }
+  .md-caption-sub { font-size: 10px; }
+  .md-list-wrap .bar-row { grid-template-columns: 54px 1fr 24px; }
+
+  /* ---------- share ---------- */
+  .share-poster { padding: 26px 18px 40px; gap: 22px; }
+  .share-card { width: min(220px, 62%); }
+  .share-flower { width: 84px; height: 84px; }
+  .share-flower-1 { top: 24px; left: 20px; }
+  .share-flower-2 { bottom: 26px; right: 22px; }
+  .share-scheme { padding: 12px 14px; gap: 14px; }
+  .share-scheme-label { font-size: 13px; }
+  .share-color input[type="color"] { width: 28px; height: 28px; }
+  .share-color-cap { font-size: 9px; }
+  .share-toggle { font-size: 14px; }
+  .share-btn { padding: 13px 12px; font-size: 12.5px; }
+  .share-note { font-size: 11.5px; }
+}
+
