@@ -1,0 +1,20 @@
+# Render Blueprint — one persistent Node web service.
+#
+# The build generates the static SPA into ./public, and the same Node process
+# serves both the API (/api/health, /api/insight) and the built frontend. A
+# long-lived instance means the AI cache file (server/ai-cache.json) stays warm
+# between requests instead of being reset on every cold start.
+services:
+  - type: web
+    name: get-wrapped
+    runtime: node
+    plan: free
+    branch: main
+    autoDeploy: true
+    buildCommand: npm install --include=dev && npm run build
+    startCommand: node server/index.js
+    healthCheckPath: /api/health
+    envVars:
+      # Set the value in the Render dashboard when prompted (kept out of git).
+      - key: GEMINI_API_KEY
+        sync: false
