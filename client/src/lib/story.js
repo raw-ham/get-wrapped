@@ -476,7 +476,7 @@ function drawCard(ctx, facts, pal, opts) {
   if (opts.url) {
     ctx.fillStyle = 'rgba(243, 238, 255, 0.85)';
     ctx.font = `700 22px ${FONT}`;
-    drawTracked(ctx, 'GETYOURWRAPPED.VERCEL.APP', cx, cardY + 958, 4);
+    drawTracked(ctx, 'GET-WRAPPED.ONRENDER.COM', cx, cardY + 958, 4);
   }
 }
 
