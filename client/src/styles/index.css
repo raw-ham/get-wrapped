@@ -473,7 +473,11 @@ code { font-family: 'SFMono-Regular', ui-monospace, Menlo, monospace; font-size:
 .pane { width: 100%; }
 /* Full-bleed posters (master card, first prompt) fill the viewport and drop
    the deck chrome; the header/footer fade out and leave the flow. */
-.deck-full { max-width: none; margin: 0; padding: 0; }
+/* Specificity is deliberate: the phone media queries below re-declare
+   `.screen { padding: … }` (same 0,1,0 weight, later in the file), which would
+   otherwise re-inset the full-bleed deck and pull every poster off the screen
+   edges on mobile. `.screen.deck-full` (0,2,0) always wins. */
+.screen.deck-full { max-width: none; margin: 0; padding: 0; }
 .deck-full .deck-body { padding: 0; }
 .deck-foot { transition: opacity 0.35s ease; }
 .deck-full .deck-foot { position: absolute; opacity: 0; visibility: hidden; pointer-events: none; }
